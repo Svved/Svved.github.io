@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marco Salvato</title>
+<meta name="description" content="Marco Salvato builds software for workplace safety and environmental compliance: document extraction, risk calculation and report generation." data-i18n="meta.description" data-i18n-attr="content">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232e5e3e'/%3E%3Cpath d='M8 23V9h4l4 7 4-7h4v14h-4v-7l-4 6-4-6v7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work" data-i18n="skip">Skip to projects</a>
+
+<header class="hero band">
+  <nav aria-label="Main" data-i18n="nav.label" data-i18n-attr="aria-label">
+    <a class="name" href="#top" id="top">Marco Salvato</a>
+    <a href="#work" data-i18n="nav.projects">Projects</a>
+    <a href="#method" data-i18n="nav.method">Method</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <div class="lang" role="group" aria-label="Language" data-i18n="nav.language" data-i18n-attr="aria-label">
+      <button type="button" lang="en" aria-pressed="true">EN</button>
+      <button type="button" lang="it" aria-pressed="false">IT</button>
+    </div>
+  </nav>
+
+  <div class="stage">
+    <div class="pitch">
+      <h1 data-i18n="hero.title">I build tools that read safety paperwork and show their sources</h1>
+      <p data-i18n="hero.text">Safety data sheets, packaging declarations, risk assessments. My software pulls out the data, ties each value to the line it came from, and leaves a field empty when nothing supports it.</p>
+
+      <div class="record" role="group" aria-labelledby="try">
+        <p id="try" data-i18n="hero.try">Pick a field to find it in the sheet</p>
+        <div id="fields">
+          <button type="button" data-line="hazards"><span data-i18n="field.hazards">Hazards</span><b>H225, H319</b></button>
+          <button type="button" data-line="cas" aria-pressed="true"><span data-i18n="field.cas">CAS number</span><b>64-17-5</b></button>
+          <button type="button" data-line="ppe"><span data-i18n="field.ppe">Protection</span><b data-i18n="field.ppeValue">Glasses, gloves</b></button>
+          <button type="button" data-line="flash"><span data-i18n="field.flash">Flash point</span><b>17 °C</b></button>
+          <button type="button" data-line="avoid"><span data-i18n="field.avoid">Keep away from</span><b data-i18n="field.avoidValue">Oxidising agents</b></button>
+          <button type="button" data-line=""><span>Seveso</span><b class="blank" data-i18n="field.blank">Left empty</b></button>
+        </div>
+        <p id="found" aria-live="polite">Found in section 3.2, mixtures.</p>
+      </div>
+    </div>
+
+    <article class="sheet" aria-label="Sample safety data sheet" data-i18n="sheet.label" data-i18n-attr="aria-label">
+      <div class="head">
+        <div><strong data-i18n="sheet.title">Safety data sheet</strong><span data-i18n="sheet.product">Surface cleaner 20, version 3.1</span></div>
+        <small data-i18n="sheet.sample">Sample document</small>
+      </div>
+
+      <section>
+        <h3 data-i18n="sheet.s22"><i>2.2</i> Label elements</h3>
+        <div class="label">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Flammable pictogram" data-i18n="sheet.flammable" data-i18n-attr="aria-label">
+            <path d="M50 4 96 50 50 96 4 50Z" fill="#fff" stroke="#d3121f" stroke-width="7"/>
+            <path d="M52 22c3 9 15 15 15 29 0 10-7 16-17 16s-17-6-17-16c0-7 4-11 7-16 1 4 2 6 5 7 1-7 3-13 7-20Z" fill="#111"/>
+            <path d="M51 46c1 5 6 7 6 12 0 4-3 6-7 6s-7-2-7-6c0-3 2-5 3-7 1 2 2 2 3 2 0-3 1-5 2-7Z" fill="#fff"/>
+            <path d="M33 71h34" stroke="#111" stroke-width="4"/>
+          </svg>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Irritant pictogram" data-i18n="sheet.irritant" data-i18n-attr="aria-label">
+            <path d="M50 4 96 50 50 96 4 50Z" fill="#fff" stroke="#d3121f" stroke-width="7"/>
+            <path d="M43 25h14l-3 32h-8Z" fill="#111"/><circle cx="50" cy="67" r="6.5" fill="#111"/>
+          </svg>
+          <div><strong data-i18n="sheet.danger">Danger</strong>
+            <p data-src="hazards" data-i18n="sheet.hazards">H225 Highly flammable liquid and vapour.<br>H319 Causes serious eye irritation.</p></div>
+        </div>
+      </section>
+      <section>
+        <h3 data-i18n="sheet.s32"><i>3.2</i> Mixtures</h3>
+        <p data-src="cas" data-i18n="sheet.cas">Ethanol, CAS 64-17-5, 60 to 80% by weight</p>
+      </section>
+      <section>
+        <h3 data-i18n="sheet.s82"><i>8.2</i> Exposure controls</h3>
+        <p data-src="ppe" data-i18n="sheet.ppe">Safety glasses with side shields. Protective gloves to EN ISO 374.</p>
+      </section>
+      <section>
+        <h3 data-i18n="sheet.s91"><i>9.1</i> Physical and chemical properties</h3>
+        <p data-src="flash" data-i18n="sheet.flash">Flash point: 17 °C, closed cup</p>
+      </section>
+      <section>
+        <h3 data-i18n="sheet.s105"><i>10.5</i> Incompatible materials</h3>
+        <p data-src="avoid" data-i18n="sheet.avoid">Strong oxidising agents.</p>
+      </section>
+      <section>
+        <h3 data-i18n="sheet.s15"><i>15</i> Regulatory information</h3>
+        <p data-i18n="sheet.none">No data available.</p>
+      </section>
+    </article>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="work">
+    <h2 class="title" data-i18n="work.title">Projects</h2>
+    <p class="lead" data-i18n="work.lead">Working tools for consultants in safety, environment and HR. Client names are left out.</p>
+
+    <article class="feature">
+      <div class="two">
+        <h3 data-i18n="pack.title">Packaging compliance pipeline</h3>
+        <div>
+          <p data-i18n="pack.p1">Checks supplier declarations against the EU packaging regulation, (EU) 2025/40, and produces the Excel workbooks, the Word report and the request back to the supplier. It replaced two chat-based AI workflows that reloaded the whole regulation on every run.</p>
+          <p data-i18n="pack.p2">Half of the eight stages never touch a language model. The model judges one requirement at a time; code derives the final outcome, so the same findings always give the same result.</p>
+        </div>
+      </div>
+      <ol class="stages" id="stages"></ol>
+      <p class="key"><span class="code" data-i18n="pack.keyCode">Plain code</span><span class="model" data-i18n="pack.keyModel">Language model, checked by code</span></p>
+      <p class="tech">Python, Claude, SQLAlchemy, Tesseract OCR, openpyxl, python-docx</p>
+    </article>
+
+    <div class="pair">
+      <article>
+        <h3 data-i18n="sds.title">Safety data sheet database</h3>
+        <p data-i18n="sds.p1">A proof of concept that turns a SharePoint folder of PDFs into searchable records. Microsoft Graph reports only what changed, so each sync stays quick, and every revision can be compared with the last one field by field.</p>
+        <p data-i18n="sds.p2">When a supplier publishes a new version, the sheet goes back to “to be checked” until someone reviews it.</p>
+        <p class="tech">FastAPI, Microsoft Graph, Claude, PyMuPDF</p>
+      </article>
+      <article>
+        <h3 data-i18n="risk.title">Chemical risk intake</h3>
+        <p data-i18n="risk.p1">Prepares product data for MoVaRisCh, an Italian method for assessing chemical risk. Rules extract what they can, and one model call fills in the descriptive fields.</p>
+        <p data-i18n="risk.p2">It can run entirely on a local model, so documents never have to leave the computer. The user confirms every record beside the original PDF.</p>
+        <p class="tech">Streamlit, Ollama, Gemini, pandas</p>
+      </article>
+    </div>
+
+    <article class="machines">
+      <div>
+        <h3 data-i18n="machines.title">Machinery priority index</h3>
+        <p data-i18n="machines.p">Converts old Excel machine registers to a 2026 template covering Regulation (EU) 2023/1230, then scores each machine from 0 to 100 so the most urgent work comes first. Colleagues run it as an ordinary Windows program.</p>
+        <p class="tech">Python, Excel, VBA, PyInstaller</p>
+      </div>
+      <figure>
+        <figcaption data-i18n="machines.caption">What makes up a machine’s score</figcaption>
+        <div id="weights"></div>
+      </figure>
+    </article>
+
+    <div class="pair last">
+      <article>
+        <h3 data-i18n="stress.title">Work-related stress calculator</h3>
+        <p data-i18n="stress.p">Applies the INAIL method to completed checklists and writes the full risk assessment in Word, with gauges for each result and the detailed answers attached. It runs offline on the consultant’s PC.</p>
+        <p class="tech">Streamlit, pandas, python-docx</p>
+      </article>
+      <article>
+        <h3 data-i18n="cv.title">Consultant CV database</h3>
+        <p data-i18n="cv.p">Imports up to 500 CVs at a time, extracts contacts, skills and photos, and merges duplicates by keeping the most complete record. HR can filter the list, then compare up to three people side by side.</p>
+        <p class="tech">React, TypeScript, FastAPI, DeepSeek</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band method" id="method">
+    <h2 class="title" data-i18n="method.title">How I use AI where mistakes matter</h2>
+    <dl>
+      <div><dt data-i18n="method.code">Code goes first</dt><dd data-i18n="method.codeText">Dates, thresholds, duplicates and arithmetic are handled by ordinary code. It costs nothing to run and gives the same answer every time.</dd></div>
+      <div><dt data-i18n="method.source">Every value has a source</dt><dd data-i18n="method.sourceText">The model must quote the passage it used. The program then looks for that quote in the document and rejects the value if it isn’t there.</dd></div>
+      <div><dt data-i18n="method.empty">Empty beats wrong</dt><dd data-i18n="method.emptyText">A missing value is easy to spot and fix. A plausible invented one ends up in a signed report.</dd></div>
+      <div><dt data-i18n="method.person">A person signs off</dt><dd data-i18n="method.personText">Extracted data stays marked as unchecked until someone has compared it with the original.</dd></div>
+    </dl>
+    <p class="tests"><strong>730</strong><span data-i18n="method.tests">automated tests written across five of these projects, 345 of them for the packaging pipeline alone.</span></p>
+  </section>
+</main>
+
+<footer class="band" id="contact">
+  <div>
+    <h2 class="title" data-i18n="contact.title">Have a pile of documents someone still reads by hand?</h2>
+    <p data-i18n="contact.text">Tell me what’s in them and what you need out.</p>
+  </div>
+  <ul id="links"></ul>
+  <small>Marco Salvato, <span id="year">2026</span></small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
